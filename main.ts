@@ -17,10 +17,14 @@ for (const name of ['game', 'screenshots']) {
   if (existsSync(from)) cpSync(from, outDir + '/' + name, { recursive: true });
 }
 
-const dossier = buildDossier(outDir, {
+// The gate's caps for this bounty: the text and screenshot limits, and the
+// game-tree limits that keep the whole output under the grader's entry cap.
+const DOSSIER_CAPS = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
   game_max_files: 993,
   game_max_bytes: 50331648,
-});
+};
+
+const dossier = buildDossier(outDir, DOSSIER_CAPS);
 writeFileSync(outDir + '/dossier.json', dossier);
